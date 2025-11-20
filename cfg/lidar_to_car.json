@@ -1,0 +1,9 @@
+{
+    "lidar2car" : {
+        "bag_file_address" : "/home/usr/cal_lidar2camera/data/2024-05-31-16-15-54.bag",
+        "config_file" : "/home/usr/cal_lidar2camera/config/parameters_l2v.json",
+        "lidar_model" : "innovusion",
+        "param_type": "extrinsic",
+        "target_sensor_name": "innovusion_lidar_front"
+    }
+}

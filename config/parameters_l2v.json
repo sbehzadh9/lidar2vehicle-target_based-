@@ -1,0 +1,74 @@
+{
+    "calibration_boards": [
+        {
+            "id": 1,
+            "passthrough_x_min": 3.6,
+            "passthrough_x_max": 3.7,
+            "angle_threshold": 0.7853982,
+            "plane_threshold": 0.65,
+            "gradient_threshold": 1.0,
+            "plane_distance_inliers": 0.9,
+            "rings_count_": 64,
+            "obj_pts": [
+                [6.0, 5.0, 1.5],
+                [5.6, 5.0, 1.1],        
+                [6.4, 5.0, 1.1],
+                [6.0, 5.0, 0.7]
+            ],
+            "front_l": true,    
+            "leftSide": false, 
+            "yThreshold": -1.5,
+            "upper": true,   
+            "zThreshold": -1.0,
+
+            "plane_equation": [-2.220446049250313e-16, -1.0, 2.220446049250313e-16, 5.000000000000003],
+
+            "Center_board_1_x": 0.6,
+            "Center_board_1_y": 0.6,
+            "Center_board_2_x": 0.2,
+            "Center_board_2_y": 0.2,
+            "Center_board_3_x": 0.2,
+            "Center_board_3_y": 1.0,
+            "Center_board_4_x": 1.0,
+            "Center_board_4_y": 0.2,
+            "Center_board_5_x": 1.0,
+            "Center_board_5_y": 1.0
+        },
+        {
+            "id": 2,
+            "passthrough_x_min": 3.6,
+            "passthrough_x_max": 3.7,
+            "angle_threshold": 0.7853982,
+            "plane_threshold": 0.65,
+            "gradient_threshold": 1.0,
+            "plane_distance_inliers": 0.9,
+            "rings_count_": 64,
+            "obj_pts": [
+                [11.0, 5.0, 1.5],
+                [10.06, 5.0, 1.1],        
+                [11.4, 5.0, 1.1],
+                [11.0, 5.0, 0.7]
+            ],
+            "front_l": true,    
+            "leftSide": true, 
+            "yThreshold": 1.5,
+            "upper": true,   
+            "zThreshold": -1.0,
+
+            "plane_equation": [-2.220446049250313e-16, -1.0, 2.220446049250313e-16, 5.000000000000003],
+
+            "Center_board_1_x": 0.6031,
+            "Center_board_1_y": 0.5729,
+            "Center_board_2_x": 0.2031,
+            "Center_board_2_y": 0.188674,
+            "Center_board_3_x": 0.188674,
+            "Center_board_3_y": 1.0,
+            "Center_board_4_x": 1.0,
+            "Center_board_4_y": 0.188674,
+            "Center_board_5_x": 1.0,
+            "Center_board_5_y": 1.0
+        }
+    ],
+    "rvec": [0, 0, 0],
+    "tvec": [8.783, 0, 3.348]
+}

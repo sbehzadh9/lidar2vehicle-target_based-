@@ -1,0 +1,6 @@
+{
+    "lidar2camera" : {
+        "BASE_DIR" : "./data_calib_boards",
+        "CONFIG_DIR" : "./config"
+    }
+}
