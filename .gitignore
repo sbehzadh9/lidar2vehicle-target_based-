@@ -1,2 +1,18 @@
 .vscode/
 build
+install
+log/
+build/W
+
+# Build artifacts
+bin/
+lib/
+*.so
+*.a
+*.o
+build_output.log
+
+# ROS 2 build artifacts
+build/
+install/
+log/

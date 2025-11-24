@@ -17,4 +17,4 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${ROOT_DIR}/lib)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${ROOT_DIR}/bin)
 
 add_executable(run_lidar2carcenter run_lidar2carcenter.cpp)
-target_link_libraries(run_lidar2carcenter Calib Lidar ${OpenCV_LIBS})
+target_link_libraries(run_lidar2carcenter Calib Lidar ${OpenCV_LIBS} ${CERES_LIBRARIES})

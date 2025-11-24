@@ -2,26 +2,7 @@
 
 python3 bag2mp4.py
 
-
 python3 saving_frames.py
-
-# Function to start ROS master if it's not running
-start_ros_master() {
-    if ! rostopic list > /dev/null 2>&1; then
-        echo "Starting ROS master..."
-        roscore > /dev/null 2>&1 &
-        ROS_MASTER_PID=$!
-        sleep 5  # Give it some time to start
-    fi
-}
-
-# Function to stop the ROS master
-stop_ros_master() {
-    if [ ! -z "$ROS_MASTER_PID" ]; then
-        echo "Stopping ROS master..."
-        kill $ROS_MASTER_PID
-    fi
-}
 
 # Read configuration from JSON file
 config_file="./config.json"
@@ -33,16 +14,14 @@ final_path=$(jq -r '.final_path' "$config_file")
 
 convert_to_pcd() {
     local bag_file="$1"
-    local topic="$2"
-    local output_dir="$3"
+    local output_dir="$2"
     local folder_name="${bag_file%.*}"
 
-    mkdir -p "$output_dir/$folder_name/$topic"
-    rosrun pcl_ros bag_to_pcd "$bag_file" "$topic" "$output_dir/$folder_name/$topic" 2> >(grep -v "Failed to contact master at [localhost:11311]. Retrying...")
+    mkdir -p "$output_dir/$folder_name"
+    
+    # ROS 2 version - no need for rosmaster, direct executable call
+    ros2 run point_cloud_extractor point_cloud_extractor "$bag_file" "$output_dir/$folder_name"
 }
-
-# Start ROS master if necessary
-start_ros_master
 
 # Determine the full path to the specific bag file
 full_bag_file="$bag_file"
@@ -50,13 +29,8 @@ full_bag_file="$bag_file"
 # Ensure the output directory exists
 mkdir -p "$output_dir"
 
-# Process the specific bag file
-for topic in $lidar_topics; do
-    convert_to_pcd "$full_bag_file" "$topic" "$output_dir"
-done
-
-# Stop ROS master
-stop_ros_master
+# Process the bag file (ROS 2 bag extractor handles all topics internally)
+convert_to_pcd "$full_bag_file" "$output_dir"
 
 # Sleep for the specified duration
 sleep "$keep_duration"

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypes="xsd"?>
+<package format="3">
+  <name>lidar2vehicle_calib</name>
+  <version>1.0.0</version>
+  <description>Target-based LiDAR to vehicle calibration using circular hole pattern detection</description>
+  <maintainer email="sbehzadh9@users.noreply.github.com">sbehzadh9</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  
+  <!-- ROS 2 dependencies -->
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>cv_bridge</depend>
+  <depend>std_msgs</depend>
+  <depend>rosbag2_cpp</depend>
+  <depend>rosbag2_storage</depend>
+  
+  <!-- External dependencies -->
+  <build_depend>eigen</build_depend>
+  <build_depend>libopencv-dev</build_depend>
+  <build_depend>libjsoncpp-dev</build_depend>
+  <build_depend>libpcl-dev</build_depend>
+  <build_depend>libboost-dev</build_depend>
+  
+  <exec_depend>libopencv-dev</exec_depend>
+  <exec_depend>libjsoncpp-dev</exec_depend>
+  <exec_depend>libpcl-dev</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypes="xsd"?>
+<package format="3">
+  <name>point_cloud_extractor</name>
+  <version>1.0.0</version>
+  <description>Extract point clouds from ROS 2 bag files</description>
+  <maintainer email="sbehzadh9@users.noreply.github.com">sbehzadh9</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>rosbag2_cpp</depend>
+  <depend>rosbag2_storage</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <iomanip>
+#include <iterator>
 #include "lidar_pattern.h"
 #include "pnp_solver.hpp"
 #include "opencv2/opencv.hpp"

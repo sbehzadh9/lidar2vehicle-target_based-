@@ -307,12 +307,12 @@ bool solvePnPbyIterative(const Eigen::Matrix3d &K,
     double q_param[4] = {rot_q.w(), rot_q.x(), rot_q.y(), rot_q.z()};
     double t_param[3] = {(*t)(0), (*t)(1), (*t)(2)};
     // ceres::LossFunction *loss_function = new ceres::HuberLoss(0.1);
-    ceres::LocalParameterization *q_parameterization =
-        new ceres::EigenQuaternionParameterization();
+    ceres::Manifold *q_manifold =
+        new ceres::EigenQuaternionManifold();
     ceres::Problem::Options problem_options;
 
     ceres::Problem problem(problem_options);
-    problem.AddParameterBlock(q_param, 4, q_parameterization);
+    problem.AddParameterBlock(q_param, 4, q_manifold);
     problem.AddParameterBlock(t_param, 3);
 
     for (int i = 0; i < count; i++) {

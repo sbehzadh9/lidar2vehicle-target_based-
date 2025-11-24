@@ -5,11 +5,12 @@ set(CMAKE_BUILD_TYPE "Debug")
 set(CMAKE_CXX_FLAGS "-std=gnu++14")
 set(CMAKE_CXX_FLAGS_RELEASE "-O3 -Wall")
 
-include_directories(${3RDPARTY_DIR}/eigen3)
-include_directories(${3RDPARTY_DIR}/ceres/include)
+# Use system libraries - Eigen is header-only and included via find_package(Eigen3) in root
+# include_directories(${3RDPARTY_DIR}/eigen3)
+# include_directories(${3RDPARTY_DIR}/ceres/include)
 
-## Get OpenCV
-find_package(OpenCV 3.3.1 EXACT)
+## Get OpenCV (accept any version 3.x or 4.x)
+find_package(OpenCV REQUIRED)
 
 ## Get boost
 find_package(Boost REQUIRED filesystem system)
@@ -47,7 +48,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     ${PCL_INCLUDE_DIRS}
 )
 target_link_libraries(${PROJECT_NAME} PUBLIC
-    ceres
+    ${CERES_LIBRARIES}
     jsoncpp
     ${PCL_LIBRARIES}
     #${OpenCV_LIBS}
